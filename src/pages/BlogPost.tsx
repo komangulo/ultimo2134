@@ -1,3 +1,4 @@
+import { edition } from '@/edition';
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Header from '@/components/Header';
@@ -1057,7 +1058,12 @@ const blogPosts = {
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
-  const post = slug ? blogPosts[slug as keyof typeof blogPosts] : null;
+  const post = slug === edition.slug ? {
+    title: edition.article,
+    author: 'Amo Dominante Madrid',
+    date: '',
+    content: <>{edition.body.map(text => <p key={text} className="mb-4">{text}</p>)}</>,
+  } : slug ? blogPosts[slug as keyof typeof blogPosts] : null;
 
   if (!post) {
     return (

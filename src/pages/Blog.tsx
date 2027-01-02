@@ -1,3 +1,4 @@
+import { edition, guide } from '@/edition';
 import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -12,14 +13,18 @@ const Blog = () => {
       <main className="flex-grow">
         <div className="bg-[#a51c30] text-white py-12">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="text-4xl font-bold mb-4">Blog Amo Dominante Madrid</h1>
-            <p className="text-xl">Descubre nuestros artículos sobre el mundo BDSM</p>
+            <h1 className="text-4xl font-bold mb-4">{edition.title}</h1>
+            <p className="text-xl">{edition.lead}</p>
           </div>
         </div>
         
         <div className="container mx-auto px-4 py-12">
           <div className="flex flex-col lg:flex-row gap-8">
             <div className="w-full lg:w-2/3">
+              <article className="bg-white dark:bg-card rounded-lg shadow-md mb-6 p-6">
+                <h2 className="text-2xl font-bold mb-3"><a className="underline" href={guide}>{edition.article}</a></h2>
+                <p>{edition.body[0]}</p>
+              </article>
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="bg-white dark:bg-card rounded-lg shadow-md overflow-hidden">
                   <div className="p-6">

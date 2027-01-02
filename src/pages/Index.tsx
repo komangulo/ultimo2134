@@ -2,7 +2,7 @@
 import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import Hero from '@/components/Hero';
+import { edition, guide } from '@/edition';
 import SessionGrid from '@/components/SessionGrid';
 import Sidebar from '@/components/Sidebar';
 import CommentSection from '@/components/CommentSection';
@@ -13,31 +13,34 @@ const Index = () => {
       <Header />
       
       <main className="flex-grow">
-        <Hero />
+        <div className="relative min-h-[450px] flex items-center bg-cover bg-center" style={{ backgroundImage: "url('/images/harness-design.jpg')" }}>
+          <div className="absolute inset-0 overlay-gradient" />
+          <div className="relative container mx-auto px-4 py-12 text-white">
+            <div className="inline-block bg-primary px-3 py-1 mb-4">AMO DOMINANTE MADRID · +18</div>
+            <h1 className="max-w-xl text-4xl md:text-5xl font-bold mb-4 text-shadow">{edition.title}</h1>
+            <p className="max-w-xl text-lg mb-6">{edition.lead}</p>
+            <a className="underline" href="/presentacion">Conoce mi perfil</a>
+          </div>
+        </div>
         
         <div className="container mx-auto px-4 py-12">
-          {/* SEO Headings Section */}
-          <div className="mb-12 text-center">
-            <h1 className="text-4xl font-bold mb-4">Amo Dominante Madrid - Experto en Dominación Femenina y el BDSM</h1>
-            <h2 className="text-2xl font-semibold mb-4">Descubre el Arte de la Sumisión con el Amo Dominante de Madrid</h2>
-            <h3 className="text-xl font-medium">Adéntrate a ser mi sumisa en una relación BDSM y podré ser tu Amo Dominante Madrid</h3>
-          </div>
-          
+          <section className="max-w-3xl mx-auto mb-12 space-y-4">
+            <h2 className="text-2xl font-semibold">{edition.heading}</h2>
+            {edition.paragraphs.map(text => <p key={text} className="leading-7">{text}</p>)}
+            <a className="inline-block underline font-semibold" href={guide}>{edition.article}</a>
+          </section>
           <div className="flex flex-col lg:flex-row gap-8">
             <div className="w-full lg:w-2/3">
               <SessionGrid />
               
-              {/* Additional SEO Section */}
-              <section className="bg-gray-50 dark:bg-gray-800 py-12 px-4 rounded-lg my-6">
-                <div className="max-w-4xl mx-auto text-center space-y-6">
-                  <h1 className="text-3xl md:text-4xl font-bold">Amo Dominante Madrid - Líder en Dominación Femenina y BDSM</h1>
-                  <h2 className="text-2xl md:text-3xl font-semibold">Experiencias Únicas con el Amo Dominante de Madrid</h2>
-                  <h3 className="text-xl md:text-2xl font-medium">Descubre el Verdadero Significado de la Sumisión con el Amo Dominante Madrid</h3>
-                  <p className="text-gray-600 dark:text-gray-300 mt-4">
-                    Como Amo Dominante Madrid, me especializo en crear experiencias personalizadas que exploran los límites del placer y el control. 
-                    Cada sesión está diseñada para sumergirte en el mundo del BDSM de manera segura, consensuada y profesional.
-                  </p>
-                </div>
+              <section aria-labelledby="faq" className="bg-gray-50 dark:bg-gray-800 py-12 px-4 rounded-lg my-6">
+                <h2 id="faq" className="text-2xl font-semibold mb-4">Preguntas frecuentes</h2>
+                {edition.faq.map(([question, answer]) => (
+                  <details key={question} className="py-4 border-t">
+                    <summary className="cursor-pointer font-medium">{question}</summary>
+                    <p className="mt-3 leading-7">{answer}</p>
+                  </details>
+                ))}
               </section>
               
               <CommentSection pageId="index" />
